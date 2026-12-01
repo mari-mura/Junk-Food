@@ -12,7 +12,7 @@ public class TapHoldDetector : MonoBehaviour
     public class ButtonBinding
     {
         public string Name = "South";
-        //public InputActionReference ActionReference;
+        // public InputActionReference ActionReference;
         public string BindingPath = "<Gamepad>/buttonSouth";
         public string KeyboardBindingPath = "<Keyboard>/s";
     }

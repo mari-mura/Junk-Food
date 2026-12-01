@@ -1120,7 +1120,7 @@ GameObject:
   - component: {fileID: 5929604441774554335}
   - component: {fileID: 4455600370334187297}
   m_Layer: 0
-  m_Name: Tile Palette
+  m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
