@@ -9,6 +9,8 @@ public class PlayerLauncher : MonoBehaviour
     [SerializeField] private LaunchBar launchBar;
     [SerializeField] private float minSpeed, maxSpeed;
     [SerializeField] private float secondsToFill;
+    
+    [SerializeField] private AudioSource music;
 
     private Action<float> onLaunched;
     private bool waiting;
@@ -53,7 +55,28 @@ public class PlayerLauncher : MonoBehaviour
             waiting = false;
             charging = false;
             launchBar.Hide();
-            onLaunched(Mathf.Lerp(minSpeed, maxSpeed, percent));
+            float speed = Mathf.Lerp(minSpeed, maxSpeed, percent);
+            SetMusicSpeed(speed);
+            onLaunched(speed);
         }
+    }
+
+    private void SetMusicSpeed(float speed)
+    {
+        if (music == null)
+        {
+            Debug.LogWarning("PlayerLauncher: Music AudioSource is not assigned!", this);
+            return;
+        }
+        
+        if (music.clip == null)
+        {
+            Debug.LogWarning("PlayerLauncher: AudioSource has no clip!", music);
+            return;
+        }
+        
+        music.pitch = speed;
+        music.Play();
+        Debug.Log($"Music playing: speed {speed}, isPlaying {music.isPlaying}, volume {music.volume}");
     }
 }
