@@ -12,7 +12,6 @@ public class PlayerLauncher : MonoBehaviour
     
     [SerializeField] private AudioSource music;
     [SerializeField, Range(0f, 1f)] private float musicNormalization = 1f / 3f;
-    
     private Action<float> onLaunched;
     private bool waiting;
     private bool charging;
@@ -68,9 +67,9 @@ public class PlayerLauncher : MonoBehaviour
         {
             return;
         }
+
         float normalSpeed = Mathf.Lerp(minSpeed, maxSpeed, musicNormalization);
         music.pitch = speed / normalSpeed;
-        
         music.Play();
     }
 }
