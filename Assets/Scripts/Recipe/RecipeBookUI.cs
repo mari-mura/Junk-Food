@@ -5,12 +5,10 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public class RecipeBookUI : MonoBehaviour
 {
-    [Header("Data")]
     [SerializeField] private InventoryData inventoryData;
     [SerializeField] private CookingSession session;
     [SerializeField] private RecipeBookData recipeBook;
     
-    [Header("UI")]
     [SerializeField] private GameObject bookPanel;
     [SerializeField] private Transform entryContainer;
     [SerializeField] private RecipeEntryUI entryPrefab;
@@ -78,9 +76,11 @@ public class RecipeBookUI : MonoBehaviour
             return;
         }
         
+        recipe.TryConsume(inventoryData);
         session.Begin(recipe);
         SceneManager.LoadScene(recipe.firstStepScene);
     }
+
     private void ShowMessage(string text)
     {
         Debug.Log(text);

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ccfcaaa6ce38495895f25964d7d015b, type: 3}
   m_Name: CustomerProgress
   m_EditorClassIdentifier: Assembly-CSharp::CustomerProgress
-  nextIndex: 0
-  active: {fileID: 0}
+  nextIndex: 1
+  active: {fileID: 11400000, guid: cc3879ed8803f480da01b1c6b708b0f3, type: 2}

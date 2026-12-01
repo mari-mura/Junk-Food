@@ -32,7 +32,8 @@ public class InventoryData : ScriptableObject
         hideFlags = HideFlags.DontUnloadUnusedAsset;
     }
     
-    public bool Add(Collectible_ItemSO item, int quantity = 1)
+    // ignoreSlotLimit lets an earned item in even when full, like a finished dish
+    public bool Add(Collectible_ItemSO item, int quantity = 1, bool ignoreSlotLimit = false)
     {
         if (item == null || quantity <= 0) return false;
 
@@ -46,7 +47,7 @@ public class InventoryData : ScriptableObject
         }
         
         // full inventory
-        if (entries.Count >= maxSlots) return false;
+        if (entries.Count >= maxSlots && !ignoreSlotLimit) return false;
 
         entries.Add(new Entry { item = item, quantity = quantity });
         Changed?.Invoke();
