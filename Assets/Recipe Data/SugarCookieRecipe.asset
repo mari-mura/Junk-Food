@@ -15,6 +15,8 @@ MonoBehaviour:
   recipeName: Sugar Cookie
   icon: {fileID: -7356254691873108184, guid: 4a90d585b40834cbd822efd0ea78ef53, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: 7cbfea660811340f493d76668e0d85a9, type: 2}
+  - item: {fileID: 11400000, guid: bcf53804c250a4df8aee195040d191ee, type: 2}
     quantity: 1
+  resultItem: []
+  resultQuantity: 1
   firstStepScene: TB_Chopping

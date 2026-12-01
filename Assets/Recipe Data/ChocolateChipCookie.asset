@@ -15,6 +15,8 @@ MonoBehaviour:
   recipeName: Chocolate Chip Cookie
   icon: {fileID: -6364996064874316258, guid: cc13587fa44da4a349a0f075653a56bb, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: 7cbfea660811340f493d76668e0d85a9, type: 2}
+  - item: {fileID: 11400000, guid: bcf53804c250a4df8aee195040d191ee, type: 2}
     quantity: 2
+  resultItem: []
+  resultQuantity: 1
   firstStepScene: TB_Chopping
