@@ -25,6 +25,7 @@ public class WorldEdgeData
 {
     public string TargetNodeId;
     public string LevelId;
+    public int Difficulty;
 }
 
 [Serializable]
