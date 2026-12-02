@@ -185,7 +185,8 @@
                     "Edges": [
                         {
                             "TargetNodeId": "1-1",
-                            "LevelId": "1-1"
+                            "LevelId": "1-1",
+                            "Difficulty": 1
                         }
                     ]
                 },
@@ -200,7 +201,8 @@
                     "Edges": [
                         {
                             "TargetNodeId": "1-2",
-                            "LevelId": "1-2"
+                            "LevelId": "1-2",
+                            "Difficulty": 1
                         }
                     ]
                 },
@@ -215,7 +217,8 @@
                     "Edges": [
                         {
                             "TargetNodeId": "1-3",
-                            "LevelId": "1-3"
+                            "LevelId": "1-3",
+                            "Difficulty": 1
                         }
                     ]
                 },
