@@ -32,6 +32,6 @@ public class SceneTransporter : MonoBehaviour
 
     public void OnClickStartGameButton()
     {
-        SceneManager.LoadScene("TB_Overworld");
+        SceneManager.LoadScene("WorldMap");
     }
 }
