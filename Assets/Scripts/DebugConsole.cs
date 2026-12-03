@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,6 +17,7 @@ public class DebugConsole : MonoBehaviour
     private string sceneToLoad = "";
     private string noiseText = "10";
     private string speedText = "300";
+    Coroutine routine = null; 
 
     private void Awake()
     {
@@ -50,6 +52,7 @@ public class DebugConsole : MonoBehaviour
         {
             ReloadActiveScene();
         }
+        
     }
 
     private void OnGUI()
@@ -114,9 +117,17 @@ public class DebugConsole : MonoBehaviour
             NoiseTracker.Decrease(amount);
         }
 
-        if (GUI.Button(new Rect(10, 125, 130, 22), "Reset noise"))
+        if (GUI.Button(new Rect(10, 125, 130, 22), "Turn off noise"))
         {
-            NoiseTracker.Reset();
+            if (routine == null)
+            {
+                StartCoroutine(NoNoise());
+            }
+            else
+            {
+                StopCoroutine(NoNoise());
+                routine = null;
+            }
         }
 
         if (GUI.Button(new Rect(150, 125, 150, 22), "Max noise (caught)"))
@@ -234,5 +245,14 @@ public class DebugConsole : MonoBehaviour
 
         inventory.Clear();
         Debug.Log("Inventory cleared");
+    }
+
+    IEnumerator NoNoise()
+    {
+        while (true)
+        {
+            NoiseTracker.Reset();
+            yield return new WaitForSeconds(1f);
+        }
     }
 }
